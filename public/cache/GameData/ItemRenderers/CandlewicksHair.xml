@@ -2,7 +2,7 @@
 <ItemRenderer item="ITEM_ID_CANDLEWICKS_HAIR">
 	<Data>
 		<Sprite name="s_Hair" fileName="game/player_cosmetics3.rttex" textureSize="32" frame="28,20" />
-		<Sprite name="s_Hair_glow" fileName="game/player_cosmetics3.rttex" textureSize="32" frame="29,20" />
+		<Sprite name="s_Hair_glow" fileName="game/particles11.rttex" textureSize="32" frame="23,31" />
 		<Sprite name="s_hair_back_proxy" fileName="game/particles11.rttex" textureSize="32" frame="6,31" />
 		<Sprite name="s_hair_back_proxy_2" fileName="game/particles11.rttex" textureSize="32" frame="6,31" />
 		<Sprite name="emberSprite" fileName="game/particles11.rttex" textureSize="32" frame="22,31" />

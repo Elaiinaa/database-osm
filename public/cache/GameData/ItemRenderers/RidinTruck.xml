@@ -178,7 +178,9 @@
 	</Data>
 	<RenderRules>
 		<Update>
-			
+			<StopIf>
+				<IsZombified>true</IsZombified>
+			</StopIf>
 			<Group onState="Motion.Moving">
 				<AvatarTransform class="ArmAngle" onState="Action.None">
 					<Set name="armName">arm1Angle</Set>

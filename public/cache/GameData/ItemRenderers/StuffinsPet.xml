@@ -19,30 +19,6 @@
 			</SpriteAnimation>
 		</Animations>
 		<StateMachines>
-			<StateMachine name="VMotion">
-				<States>
-					<State name="None" />
-					<State name="Up" />
-					<State name="Down" />
-				</States>
-				<Transitions>
-					<Transition to="None" from="Up|Down">
-						<Condition>
-							<IsVariableFloat name="speed.y" operator="Less" abs="true">0.1</IsVariableFloat>
-						</Condition>
-					</Transition>
-					<Transition to="Up" from="None|Down">
-						<Condition>
-							<IsVariableFloat name="speed.y" operator="Less">-0.1</IsVariableFloat>
-						</Condition>
-					</Transition>
-					<Transition to="Down" from="None|Up">
-						<Condition>
-							<IsVariableFloat name="speed.y" operator="Greater">0.1</IsVariableFloat>
-						</Condition>
-					</Transition>
-				</Transitions>
-			</StateMachine>
 			<StateMachine name="Action">
 				<States>
 					<State name="None" />
@@ -186,7 +162,7 @@
 				<Set name="PetOffsetDuplication">-48,0</Set>
 				<Set name="IgnoreDefaultDamagedTileEffect">true</Set>
 				<Set name="IgnoreDefaultDestroyedTileEffect">true</Set>
-				<Set name="HideParticlesOnTransform">true</Set>
+				<Set name="HideParticlesOnTransform">false</Set>
 			</Default>
 		</RenderOptions>
 	</Data>
@@ -215,12 +191,10 @@
 		</RenderChestItem>
 		<RenderPet>
 			<SpriteRender name="s_Pet" scale="0.35,0.35" alignment="DOWN_CENTER"/>
-		</RenderPet>
-		<UpdatePet>
 			<StopIf>
 				<IsTrnsformed>true</IsTrnsformed>
 			</StopIf>
 			<ParticleSystemUpdate name="PunchParticle" onState="Action.Punch"/>
-		</UpdatePet>
+		</RenderPet>
 	</RenderRules>
 </ItemRenderer>
