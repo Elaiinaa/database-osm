@@ -14,13 +14,15 @@ module.exports = (app) => {
     function sendResponse(res, token) {
         disableCache(res);
 
-        return res.status(200).json({
-            status: "success",
-            message: "Account Validated.",
-            token: token,
-            url: "",
-            accountType: "growtopia"
-        });
+  return res.status(200)
+    .type("text/html")
+    .send(JSON.stringify({
+        status: "success",
+        message: "Account Validated.",
+        token: token,
+        url: "",
+        accountType: "growtopia"
+    }));
     }
 
     function sendError(res, message) {
