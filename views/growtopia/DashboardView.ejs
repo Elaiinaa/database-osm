@@ -3,16 +3,364 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Growtopia - Dashboard</title>
+    <title><%= cnf.name %> - Login</title>
+
     <link rel="stylesheet" href="/base.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #090e17;
+            --card: #131c2b;
+            --input: #0d1522;
+            --border: #29384d;
+            --primary: #3978f6;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .auth-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 370px;
+            padding: 24px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .server-logo {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1d3458;
+            border: 1px solid #315587;
+            border-radius: 14px;
+            color: #76a7ff;
+            font-size: 23px;
+        }
+
+        .server-name {
+            font-size: 25px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.7px;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .server-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 7px 0 0;
+        }
+
+        .auth-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 18px 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 7px;
+        }
+
+        .input-wrapper {
+            width: 100%;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 12px;
+            background: var(--input);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            transition: border-color 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(57,120,246,0.10);
+        }
+
+        .input-icon {
+            color: #71839e;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .auth-input {
+            width: 100%;
+            min-width: 0;
+            min-height: 43px;
+            padding: 10px 0;
+            background: transparent;
+            color: #ffffff;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .auth-input::placeholder {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .password-toggle {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #8495ad;
+            padding: 10px 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .auth-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .auth-button {
+            width: 100%;
+            min-height: 44px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 15px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-button {
+            color: #ffffff;
+            background: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .login-button:hover {
+            background: #2563eb;
+        }
+
+        .register-button {
+            color: #cbd5e1;
+            background: #1b283a;
+            border: 1px solid #33445c;
+        }
+
+        .register-button:hover {
+            background: #26374d;
+        }
+
+        .auth-button:active {
+            opacity: 0.85;
+        }
+
+        .auth-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .register-description {
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            margin: 7px 0 0;
+        }
+
+        .auth-footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            color: #71839e;
+            font-size: 10px;
+            margin-top: 18px;
+        }
+
+        .auth-footer i {
+            font-size: 10px;
+        }
+
+        .error-message {
+            display: none;
+            margin-top: 12px;
+            padding: 10px;
+            background: #351c25;
+            border: 1px solid #69303d;
+            color: #fca5a5;
+            border-radius: 8px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .auth-wrapper {
+                padding: 12px;
+            }
+
+            .auth-card {
+                max-width: 350px;
+                padding: 20px;
+                border-radius: 14px;
+            }
+
+            .server-name {
+                font-size: 23px;
+            }
+
+            .server-logo {
+                width: 46px;
+                height: 46px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-height: 520px) {
+            .auth-wrapper {
+                padding: 8px;
+            }
+
+            .auth-card {
+                padding: 15px 20px;
+            }
+
+            .auth-header {
+                margin-bottom: 10px;
+            }
+
+            .server-logo {
+                display: none;
+            }
+
+            .server-name {
+                font-size: 21px;
+            }
+
+            .server-subtitle {
+                font-size: 11px;
+                margin-top: 4px;
+            }
+
+            .auth-divider {
+                margin: 10px 0;
+            }
+
+            .form-group {
+                margin-bottom: 9px;
+            }
+
+            .input-wrapper {
+                min-height: 38px;
+            }
+
+            .auth-input {
+                min-height: 36px;
+                padding: 6px 0;
+            }
+
+            .auth-actions {
+                margin-top: 12px;
+                flex-direction: row;
+                gap: 8px;
+            }
+
+            .auth-button {
+                min-height: 38px;
+                padding: 8px;
+            }
+
+            .auth-footer {
+                margin-top: 10px;
+            }
+
+            .register-description {
+                display: none;
+            }
+        }
+    </style>
 </head>
-<body class="bg-transparent">
-    <div class="w-screen h-screen flex justify-center items-center">
-        <div class="border-2 border-[#2b4d6d] p-5 text-[#eeeeee] bg-gradient-to-br min-w-[50vw] from-blue-950 to-[#2b4d6d] rounded-lg shadow-xl shadow-[#2b4d6d]">
-            <h1 class="text-center text-2xl font-bold"><%= cnf.name %> Dashboard</h1>
-            <p class="opacity-70">You are now entering the login page of this server. Please enter your <span style="color:#fefefe" class="font-semibold">GrowID</span> and <span style="color:#fefefe" class="font-semibold">Password</span> if you already have an account, or log in as a guest.</p>
-            <button type="button"
+
+<body>
+
+    <main class="auth-wrapper">
+
+        <section class="auth-card">
+
+            <header class="auth-header">
+
+                <div class="server-logo">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+
+                <h1 class="server-name">
+                    <%= cnf.name %>
+                </h1>
+
+                <p class="server-subtitle">
+                    Welcome back, adventurer.<br>
+                    Sign in to continue your adventure.
+                </p>
+
+            </header>
+
+            <div class="auth-divider"></div>
+
+            <button
+                type="button"
                 class="btn btn-primary hidden"
                 data-toggle="modal"
                 id="modalButton"
@@ -21,70 +369,258 @@
                 data-keyboard="false"
                 hidden
             ></button>
-            <form 
-            action="/player/growid/login/validate" accept-charset="UTF-8"
-            role="form"
-            required="required"
-            autocomplete="off" method="post" class="mt-3">
-                <div class="mb-1">
-                    <input
-                        name="_token"
-                        type="hidden"
-                        value=""
-                    />
-                    <label for="loginGrowId" class="block text-white text-md">GrowID:</label>
-                    <div class="flex items-center border-2 border-[#136a92] rounded bg-[#2b4d6d] px-3 py-1 gap-2">
-                        <i class="fas fa-user text-white mr-1 text-md"></i>
-                        <input type="text" name="growId" id="loginGrowId" class="w-full bg-[#2b4d6d] text-white text-md placeholder-white focus:outline-none" placeholder="Enter your growid" required>
+
+            <form
+                action="/player/growid/login/validate"
+                accept-charset="UTF-8"
+                role="form"
+                autocomplete="off"
+                method="post"
+            >
+
+                <input
+                    name="_token"
+                    type="hidden"
+                    value=""
+                />
+
+                <div class="form-group">
+
+                    <label
+                        for="loginGrowId"
+                        class="form-label"
+                    >
+                        GrowID
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fas fa-user input-icon"></i>
+
+                        <input
+                            type="text"
+                            name="growId"
+                            id="loginGrowId"
+                            class="auth-input"
+                            placeholder="Enter your GrowID"
+                            autocapitalize="none"
+                            autocorrect="off"
+                            spellcheck="false"
+                            required
+                        >
+
                     </div>
+
                 </div>
-                <div class="mb-1">
-                    <label for="loginPassword" class="block text-white text-md">Password</label>
-                    <div class="flex items-center border-2 border-[#136a92] rounded bg-[#2b4d6d] px-3 py-1 gap-2">
-                        <i class="fas fa-lock text-white mr-1 text-md"></i>
-                        <input type="password" name="password" id="loginPassword" class="w-full bg-[#2b4d6d] text-white text-md placeholder-white focus:outline-none" placeholder="Enter your password" required>
-                        <button type="button" id="toggleLogPassword" class="text-white ml-2 focus:outline-none text-xs">
+
+                <div class="form-group">
+
+                    <label
+                        for="loginPassword"
+                        class="form-label"
+                    >
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fas fa-lock input-icon"></i>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="loginPassword"
+                            class="auth-input"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="toggleLogPassword"
+                            class="password-toggle"
+                            aria-label="Show password"
+                        >
                             <i class="fas fa-eye"></i>
                         </button>
+
                     </div>
+
                 </div>
-                <div class="flex justify-end items-center flex-col md:flex-row gap-2 mt-3">
-                    <button id="regisButton" class="px-2 py-1 rounded bg-[#00ff00] text-green-800 text-xl font-bold w-full hover:bg-[#06dd11] transition duration-300 ease-in-out transform" onclick="regis()">Register</button>
-                    <button id="loginButton" type="submit" class="px-2 py-1 rounded bg-[#00b8ff] text-white text-xl font-bold w-full hover:bg-[#06a4dd] transition duration-300 ease-in-out transform">Login</button>
+
+                <div
+                    id="errorMessage"
+                    class="error-message"
+                    role="alert"
+                ></div>
+
+                <div class="auth-actions">
+
+                    <button
+                        id="loginButton"
+                        type="submit"
+                        class="auth-button login-button"
+                    >
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+
+                    <button
+                        id="regisButton"
+                        type="button"
+                        class="auth-button register-button"
+                        onclick="regis()"
+                    >
+                        <i class="fas fa-user-plus"></i>
+                        Register
+                    </button>
+
                 </div>
+
+                <p class="register-description">
+                    New player? Create your account to get started.
+                </p>
+
             </form>
-        </div>
-    </div>
+
+            <div class="auth-divider"></div>
+
+            <footer class="auth-footer">
+                <i class="fas fa-gamepad"></i>
+                <span><%= cnf.name %> Account Portal</span>
+            </footer>
+
+        </section>
+
+    </main>
 
     <script>
         const growId = document.getElementById("loginGrowId");
         const password = document.getElementById("loginPassword");
         const form = document.querySelector("form");
-        
-        document.getElementById('toggleLogPassword').addEventListener('click', function () {
-            const LpasswordField = document.getElementById('loginPassword')
-            const LpasswordFieldType = LpasswordField.getAttribute('type');
-            if (LpasswordFieldType === 'password') {
-                LpasswordField.setAttribute('type', 'text');
-                this.innerHTML = '<i class="fas fa-eye-slash"></i>';
-            } else {
-                LpasswordField.setAttribute('type', 'password');
-                this.innerHTML = '<i class="fas fa-eye"></i>';
+
+        const loginButton = document.getElementById("loginButton");
+        const regisButton = document.getElementById("regisButton");
+        const errorMessage = document.getElementById("errorMessage");
+
+        let isSubmitting = false;
+
+        document
+            .getElementById("toggleLogPassword")
+            .addEventListener("click", function () {
+
+                const fieldType = password.getAttribute("type");
+
+                if (fieldType === "password") {
+
+                    password.setAttribute("type", "text");
+
+                    this.innerHTML =
+                        '<i class="fas fa-eye-slash"></i>';
+
+                    this.setAttribute(
+                        "aria-label",
+                        "Hide password"
+                    );
+
+                } else {
+
+                    password.setAttribute("type", "password");
+
+                    this.innerHTML =
+                        '<i class="fas fa-eye"></i>';
+
+                    this.setAttribute(
+                        "aria-label",
+                        "Show password"
+                    );
+                }
+            });
+
+        function showError(message) {
+
+            errorMessage.textContent = message;
+            errorMessage.style.display = "block";
+        }
+
+        function resetButtons() {
+
+            isSubmitting = false;
+
+            loginButton.disabled = false;
+            regisButton.disabled = false;
+
+            loginButton.innerHTML =
+                '<i class="fas fa-sign-in-alt"></i> Login';
+
+            regisButton.innerHTML =
+                '<i class="fas fa-user-plus"></i> Register';
+        }
+
+        function submitAuth(mode) {
+
+            if (isSubmitting) return;
+
+            errorMessage.style.display = "none";
+
+            if (mode === "login" && !form.checkValidity()) {
+
+                form.reportValidity();
+                return;
             }
-        });
-    
+
+            try {
+
+                const token = btoa(
+                    `_token=NONE&growId=${growId.value}&password=${password.value}`
+                );
+
+                isSubmitting = true;
+
+                loginButton.disabled = true;
+                regisButton.disabled = true;
+
+                const activeButton =
+                    mode === "register"
+                        ? regisButton
+                        : loginButton;
+
+                activeButton.innerHTML =
+                    '<i class="fas fa-spinner fa-spin"></i> Please wait...';
+
+                window.location.href =
+                    "/player/growid/login/validate?data=" +
+                    encodeURIComponent(token);
+
+            } catch (error) {
+
+                resetButtons();
+
+                showError(
+                    "Unable to process your request. Please try again."
+                );
+            }
+        }
+
         async function regis() {
-            const token = btoa(`_token=NONE&growId=${growId.value}&password=${password.value}`);
-            window.location.href = "/player/growid/login/validate?data=" + encodeURIComponent(token);
+
+            submitAuth("register");
         }
 
         form.addEventListener("submit", async (e) => {
+
             e.preventDefault();
 
-            const token = btoa(`_token=NONE&growId=${growId.value}&password=${password.value}`);
+            submitAuth("login");
+        });
 
-            window.location.href = "/player/growid/login/validate?data=" + encodeURIComponent(token);
+        window.addEventListener("pageshow", function () {
+
+            resetButtons();
+
+            errorMessage.style.display = "none";
         });
     </script>
+
 </body>
 </html>
