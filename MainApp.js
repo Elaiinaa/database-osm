@@ -21,6 +21,8 @@ require(path.join(__dirname, 'routes', 'DataCenter.js'))(app);
 // static files
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use('/cache', (req, res) => res.set('Cache-Control', 'no-store').sendStatus(404));
+
 // 404 route
 app.use((req, res) => {
     console.log(`[${new Date().toLocaleString()}] Missing file: ${req.url} [${req.method}] - ${res.statusCode}`);
