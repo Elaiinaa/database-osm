@@ -19,8 +19,8 @@ module.exports = (app) => {
     app.all('/player/login/dashboard', (req, res) =>
         res.render('growtopia/DashboardView', { cnf }));
 
-    app.all('/player/growid/login/validate', (req, res) =>
-        sendLoginResult(res, req.query.data));
+    app.post('/player/growid/login/validate', (req, res) =>
+        sendLoginResult(res, req.body?.data));
 
     app.post('/player/growid/checktoken', (req, res) =>
         res.set('Cache-Control', 'no-store').redirect(307, '/player/growid/validate/checktoken'));

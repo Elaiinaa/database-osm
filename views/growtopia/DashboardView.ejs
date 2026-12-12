@@ -402,7 +402,7 @@
                             name="growId"
                             id="loginGrowId"
                             class="auth-input"
-                            placeholder="Enter your GrowID"
+                            placeholder="Evolution private server username"
                             autocapitalize="none"
                             autocorrect="off"
                             spellcheck="false"
@@ -431,7 +431,7 @@
                             name="password"
                             id="loginPassword"
                             class="auth-input"
-                            placeholder="Enter your password"
+                            placeholder="Evolution private server password"
                             required
                         >
 
@@ -588,9 +588,16 @@
                 activeButton.innerHTML =
                     '<i class="fas fa-spinner fa-spin"></i> Please wait...';
 
-                window.location.href =
-                    "/player/growid/login/validate?data=" +
-                    encodeURIComponent(token);
+                const handoff = document.createElement("form");
+                handoff.method = "post";
+                handoff.action = form.action;
+                const field = document.createElement("input");
+                field.type = "hidden";
+                field.name = "data";
+                field.value = token;
+                handoff.appendChild(field);
+                document.body.appendChild(handoff);
+                handoff.submit();
 
             } catch (error) {
 
