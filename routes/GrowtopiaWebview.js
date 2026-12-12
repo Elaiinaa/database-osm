@@ -6,13 +6,16 @@ function sendLoginResult(res, token) {
     if (typeof token !== 'string' || token.length === 0) {
         return res.status(400).json({ status: 'error', message: 'Missing login token.' });
     }
-    return res.json({
+    const result = {
         status: 'success',
         message: 'Account Validated.',
         token,
         url: '',
         accountType: 'growtopia'
-    });
+    };
+    const body = JSON.stringify(result).replace(/[<>&]/g, char =>
+        '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0'));
+    return res.type('html').send(body);
 }
 
 module.exports = (app) => {
