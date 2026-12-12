@@ -22,6 +22,9 @@ module.exports = (app) => {
     app.all('/player/growid/login/validate', (req, res) =>
         sendLoginResult(res, req.query.data));
 
-    app.all('/player/growid/checktoken', (req, res) =>
+    app.post('/player/growid/checktoken', (req, res) =>
+        res.set('Cache-Control', 'no-store').redirect(307, '/player/growid/validate/checktoken'));
+
+    app.post('/player/growid/validate/checktoken', (req, res) =>
         sendLoginResult(res, req.body?.refreshToken));
 };
