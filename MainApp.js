@@ -21,7 +21,9 @@ require(path.join(__dirname, 'routes', 'DataCenter.js'))(app);
 // static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/cache', (req, res) => res.set('Cache-Control', 'no-store').sendStatus(404));
+// The game can prefix cache requests with its server IP.
+app.use('/:server/cache', express.static(path.join(__dirname, 'public', 'cache')));
+app.use(['/cache', '/:server/cache'], (req, res) => res.set('Cache-Control', 'no-store').sendStatus(404));
 
 // 404 route
 app.use((req, res) => {

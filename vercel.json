@@ -1,10 +1,15 @@
 {
-    "version": 2,
-    "builds": [
-      { "src": "MainApp.js", "use": "@vercel/node" }
-    ],
-    "routes": [
-      {"src": "/(.*)", "dest": "/MainApp.js"}
-    ]
-  }
-  
+  "version": 2,
+  "builds": [
+    { "src": "public/cache/**/*", "use": "@vercel/static" },
+    {
+      "src": "MainApp.js",
+      "use": "@vercel/node",
+      "config": { "excludeFiles": "public/cache/**" }
+    }
+  ],
+  "routes": [
+    { "src": "/(?:[^/]+/)?cache/(.+)", "dest": "/public/cache/$1" },
+    { "src": "/(.*)", "dest": "/MainApp.js" }
+  ]
+}
