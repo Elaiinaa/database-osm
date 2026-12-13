@@ -1,3 +1,6 @@
 EnableSQLChatFilter: 'true'
 ChatFilterWebApiOverride: api.growtopiagame.com
 EnableNewFTUE: 'true'
+EnableStore: 'true'
+EnableCommunityButton: 'true'
+EnableProfileHUD: 'true'
