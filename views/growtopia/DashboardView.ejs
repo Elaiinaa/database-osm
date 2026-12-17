@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title><%= cnf.name %> - Login</title>
 
@@ -81,6 +86,14 @@
             background: #344258;
         }
 
+        .notice {
+            display: none;
+            margin-top: 10px;
+            font-size: 12px;
+            text-align: center;
+            color: #ffb4b4;
+        }
+
         @media (max-height: 400px) {
             .panel {
                 margin: 4px auto;
@@ -112,48 +125,90 @@
         <h1><%= cnf.name %></h1>
 
         <form
+            id="loginForm"
             method="POST"
             action="/player/growid/login/validate"
         >
 
-            <label for="loginGrowId">Username</label>
+            <label for="loginGrowId">
+                Username
+            </label>
 
             <input
                 type="text"
                 name="growId"
                 id="loginGrowId"
                 placeholder="Username"
+                autocomplete="username"
                 autocapitalize="none"
                 autocorrect="off"
                 spellcheck="false"
+                maxlength="64"
                 required
             >
 
-            <label for="loginPassword">Password</label>
+            <label for="loginPassword">
+                Password
+            </label>
 
             <input
                 type="password"
                 name="password"
                 id="loginPassword"
                 placeholder="Password"
+                autocomplete="current-password"
+                maxlength="256"
                 required
             >
 
-            <button type="submit" class="login">
+            <button
+                type="submit"
+                class="login"
+                id="loginButton"
+            >
                 Login
             </button>
 
             <button
                 type="button"
                 class="register"
-                onclick="alert('Registration is not configured.')"
+                id="registerButton"
             >
                 Register
             </button>
+
+            <div
+                class="notice"
+                id="notice"
+                role="status"
+            ></div>
 
         </form>
 
     </div>
 
+    <script>
+        var form = document.getElementById('loginForm');
+        var login = document.getElementById('loginButton');
+        var register = document.getElementById('registerButton');
+        var notice = document.getElementById('notice');
+
+        form.addEventListener('submit', function () {
+            login.textContent = 'Logging in...';
+            login.disabled = true;
+        });
+
+        register.addEventListener('click', function () {
+            notice.style.display = 'block';
+            notice.textContent = 'Registration is not configured.';
+        });
+
+        window.addEventListener('pageshow', function () {
+            login.textContent = 'Login';
+            login.disabled = false;
+        });
+    </script>
+
 </body>
+
 </html>
