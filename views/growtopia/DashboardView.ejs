@@ -6,7 +6,6 @@
     <title><%= cnf.name %> - Login</title>
 
     <link rel="stylesheet" href="/base.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <style>
         :root {
@@ -343,7 +342,6 @@
             <header class="auth-header">
 
                 <div class="server-logo">
-                    <i class="fas fa-gamepad"></i>
                 </div>
 
                 <h1 class="server-name">
@@ -395,8 +393,6 @@
 
                     <div class="input-wrapper">
 
-                        <i class="fas fa-user input-icon"></i>
-
                         <input
                             type="text"
                             name="growId"
@@ -424,8 +420,6 @@
 
                     <div class="input-wrapper">
 
-                        <i class="fas fa-lock input-icon"></i>
-
                         <input
                             type="password"
                             name="password"
@@ -441,7 +435,7 @@
                             class="password-toggle"
                             aria-label="Show password"
                         >
-                            <i class="fas fa-eye"></i>
+                            Show
                         </button>
 
                     </div>
@@ -461,7 +455,6 @@
                         type="submit"
                         class="auth-button login-button"
                     >
-                        <i class="fas fa-sign-in-alt"></i>
                         Login
                     </button>
 
@@ -471,7 +464,6 @@
                         class="auth-button register-button"
                         onclick="regis()"
                     >
-                        <i class="fas fa-user-plus"></i>
                         Register
                     </button>
 
@@ -486,7 +478,6 @@
             <div class="auth-divider"></div>
 
             <footer class="auth-footer">
-                <i class="fas fa-gamepad"></i>
                 <span><%= cnf.name %> Account Portal</span>
             </footer>
 
@@ -516,7 +507,7 @@
                     password.setAttribute("type", "text");
 
                     this.innerHTML =
-                        '<i class="fas fa-eye-slash"></i>';
+                        'Hide';
 
                     this.setAttribute(
                         "aria-label",
@@ -528,7 +519,7 @@
                     password.setAttribute("type", "password");
 
                     this.innerHTML =
-                        '<i class="fas fa-eye"></i>';
+                        'Show';
 
                     this.setAttribute(
                         "aria-label",
@@ -586,7 +577,7 @@
                         : loginButton;
 
                 activeButton.innerHTML =
-                    '<i class="fas fa-spinner fa-spin"></i> Please wait...';
+                    'Please wait…';
 
                 const handoff = document.createElement("form");
                 handoff.method = "post";
