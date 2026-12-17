@@ -5,12 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= cnf.name %> - Login</title>
 
-    <link rel="stylesheet" href="/base.css">
-
     <style>
         :root {
             color-scheme: dark;
-            --background: #090e17;
             --card: #131c2b;
             --input: #0d1522;
             --border: #29384d;
@@ -29,11 +26,12 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
+            background: transparent;
         }
 
         body {
             font-family: "Segoe UI", Arial, sans-serif;
-            background: var(--background);
+            background: transparent;
             color: var(--text);
         }
 
@@ -341,9 +339,6 @@
 
             <header class="auth-header">
 
-                <div class="server-logo">
-                </div>
-
                 <h1 class="server-name">
                     <%= cnf.name %>
                 </h1>
@@ -474,12 +469,6 @@
                 </p>
 
             </form>
-
-            <div class="auth-divider"></div>
-
-            <footer class="auth-footer">
-                <span><%= cnf.name %> Account Portal</span>
-            </footer>
 
         </section>
 
@@ -622,3 +611,4 @@
 
 </body>
 </html>
+
