@@ -1,33 +1,138 @@
 const path = require('path');
+const express = require('express');
+
 const cnf = require(path.join(__dirname, '..', 'Config.js'));
 
-function sendLoginResult(res, token) {
-    res.set('Cache-Control', 'no-store');
-    if (typeof token !== 'string' || token.length === 0) {
-        return res.status(400).json({ status: 'error', message: 'Missing login token.' });
+const AUTH_API = process.env.AUTH_API_URL;
+
+async function authenticate(endpoint, payload, res) {
+    if (!AUTH_API) {
+        return res.status(503).json({
+            status: 'error',
+            message: 'Authentication server not configured.'
+        });
     }
-    const result = {
-        status: 'success',
-        message: 'Account Validated.',
-        token,
-        url: '',
-        accountType: 'growtopia'
-    };
-    const body = JSON.stringify(result).replace(/[<>&]/g, char =>
-        '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0'));
-    return res.type('html').send(body);
+
+    try {
+        const response = await fetch(
+            `${AUTH_API.replace(/\/+$/, '')}/${endpoint}`,
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload),
+                signal: AbortSignal.timeout(10000)
+            }
+        );
+
+        const result = await response.json();
+
+        if (
+            !response.ok ||
+            result.status !== 'success' ||
+            typeof result.token !== 'string' ||
+            !result.token
+        ) {
+            return res.status(401).json({
+                status: 'error',
+                message: 'Authentication failed.'
+            });
+        }
+
+        return res.json({
+            status: 'success',
+            message: 'Account Validated.',
+            token: result.token,
+            url: '',
+            accountType: 'growtopia'
+        });
+
+    } catch (error) {
+        console.error('[AUTH] Request failed');
+
+        return res.status(502).json({
+            status: 'error',
+            message: 'Authentication server unavailable.'
+        });
+    }
 }
 
 module.exports = (app) => {
-    app.all('/player/login/dashboard', (req, res) =>
-        res.render('growtopia/DashboardView', { cnf }));
+    app.use(express.urlencoded({
+        extended: true,
+        limit: '16kb'
+    }));
 
-    app.post('/player/growid/login/validate', (req, res) =>
-        sendLoginResult(res, req.body?.data));
+    app.use(express.json({
+        limit: '16kb'
+    }));
 
-    app.post('/player/growid/checktoken', (req, res) =>
-        res.set('Cache-Control', 'no-store').redirect(307, '/player/growid/validate/checktoken'));
+    app.all('/player/login/dashboard', (req, res) => {
+        res.set('Cache-Control', 'no-store');
 
-    app.post('/player/growid/validate/checktoken', (req, res) =>
-        sendLoginResult(res, req.body?.refreshToken));
+        console.log('[DASHBOARD]', req.method);
+
+        return res.render('growtopia/DashboardView', {
+            cnf
+        });
+    });
+
+    app.post('/player/growid/login/validate', async (req, res) => {
+        res.set('Cache-Control', 'no-store');
+
+        const { growId, password } = req.body || {};
+
+        console.log('[LOGIN]', {
+            hasUsername: Boolean(growId),
+            hasPassword: Boolean(password)
+        });
+
+        if (
+            typeof growId !== 'string' ||
+            typeof password !== 'string' ||
+            !growId.trim() ||
+            !password
+        ) {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Missing username or password.'
+            });
+        }
+
+        return authenticate('login', {
+            username: growId.trim(),
+            password
+        }, res);
+    });
+
+    async function checkToken(req, res) {
+        res.set('Cache-Control', 'no-store');
+
+        const { refreshToken } = req.body || {};
+
+        if (
+            typeof refreshToken !== 'string' ||
+            !refreshToken
+        ) {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Missing refresh token.'
+            });
+        }
+
+        return authenticate('checktoken', {
+            refreshToken
+        }, res);
+    }
+
+    app.post(
+        '/player/growid/checktoken',
+        checkToken
+    );
+
+    app.post(
+        '/player/growid/validate/checktoken',
+        checkToken
+    );
 };
